@@ -1,0 +1,85 @@
+# asfritecxflow
+
+A way of working for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) on real projects. You describe what you want in everyday words. The assistant repeats it back, plans it, gives well-defined pieces to helper agents, has the result reviewed, and tells you plainly what it did and didn't check.
+
+**Last updated: 2026-12-31.** First public version.
+
+## What it does
+
+- **It checks that it understood you.** Every task starts with a short summary in plain words. For a new feature, a bug fix or a long job, it waits for your OK.
+- **It learns your words.** A glossary in your project matches what you call things with their exact names in the code, so the next request goes faster.
+- **It follows a fixed set of steps.** There are nine step lists ("playbooks"), for example for a bug fix, a feature or a review.
+- **It uses helper agents.** Some only read, some only write, and some only review. The main conversation makes the decisions and checks their work.
+- **It keeps your folder clean.** Every change is made in a separate working copy (a git worktree) until you accept it.
+- **It doesn't lose lessons.** What an agent learns is put in an inbox, and each entry is accepted, rejected or put off with a reason.
+- **You decide what is final.** It asks before it commits, unless you allowed that for long jobs. Merging and pushing always wait for you.
+
+## Install
+
+You need git and `python3`. In your project's folder:
+
+```bash
+git clone https://github.com/asfritecx/asfritecxflow.git
+```
+
+Then start your assistant there and tell it what to do:
+
+- **Claude Code:** "Follow `asfritecxflow/DEPLOY.md` to install the workflow in this project."
+- **Codex:** "Follow `asfritecxflow/DEPLOY-CODEX.md` to install the workflow in this project."
+- **Both:** "Follow `asfritecxflow/DEPLOY.md` and `asfritecxflow/DEPLOY-CODEX.md`."
+
+The assistant asks a few questions first, puts everything in place, and removes the downloaded folder at the end. Restart it afterwards, so that it loads the new files.
+
+### Two safety stops, off unless you say yes
+
+The Claude Code install asks you about each one:
+
+- **Edit stop:** Claude is refused when it tries to edit a file directly in your main folder. Changes have to go through a working copy.
+- **Git guard:** blocks git commands that can throw away work, such as `reset`, `restore` and `stash`. You can still run them yourself.
+
+In Codex the same two rules are written down, but nothing enforces them.
+
+## Use
+
+- **Claude Code:** type `/asfritecxflow` and what you want, for example `/asfritecxflow The export button does nothing on my phone`.
+- **Codex:** mention `$asfritecxflow` in your request.
+
+Small questions and one-line fixes don't need it.
+
+## The agents
+
+| Agent | Does | Can change files |
+|---|---|---|
+| `code-digester` | Reads a part of the project and sums it up. The default reader. | no |
+| `deep-analyst` | Works out hard problems that span many files. | no |
+| `research-specialist` | Looks things up on the web, and keeps notes with sources. | no |
+| `code-developer` | Writes code and documents that need decisions. | yes |
+| `bulk-editor` | Makes exact, fully described edits. | yes |
+| `code-reviewer` | Looks for mistakes after every code change. | no |
+| `adversarial-reviewer` | Questions the approach itself. | no |
+| `skill-auditor` | Finds instructions that a change has made out of date. | no |
+| `asfritecxflow-sync` | Checks that the workflow's own files agree with each other. | no |
+
+You can add an expert for each part of your project. `DEPLOY.md` says how.
+
+Each agent's file says which model it uses, in the line that starts with `model`: under `agents/` for Claude Code and under `codex/agents/` for Codex. `deep-analyst` uses the most expensive one, so change that first if cost matters. [`rules/agents-roster.md`](rules/agents-roster.md) explains the choices.
+
+## What's in the folder
+
+| Folder or file | What it is |
+|---|---|
+| [`DEPLOY.md`](DEPLOY.md), [`DEPLOY-CODEX.md`](DEPLOY-CODEX.md) | The install guides, written for your assistant to follow |
+| `skills/` | The workflow itself, with its playbooks |
+| `agents/` | The nine agents |
+| `rules/` | Five rules that Claude Code loads when they apply |
+| `hooks/` | The inbox, the two safety stops, and their tests |
+| `knowledge/` | Starter notes: the glossary, the inbox and two research notes |
+| `codex/` | The Codex version of the skill, agents and rules |
+
+## Suggestions and problems
+
+Please open an issue. The files here are made from a private source, so a change made directly in this repository would be lost at the next update.
+
+## License
+
+[MIT](LICENSE)

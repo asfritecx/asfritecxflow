@@ -1,0 +1,4 @@
+interface:
+  display_name: "asfritecxflow"
+  short_description: "Delegate substantial work across focused agents"
+  default_prompt: "Use $asfritecxflow to route this task to a playbook, brief bounded agents, verify and review any changes, and report with evidence labels."
