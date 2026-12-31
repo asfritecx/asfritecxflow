@@ -44,7 +44,7 @@ README.md, LICENSE and `codex/` are not installed by this runbook.
    - Merge the three entries from `asfritecxflow/hooks/proposals-settings-snippet.json` into `.claude/settings.json` under `hooks.SubagentStop`, `hooks.PostToolUse` and `hooks.SessionStart` (keep any existing entries).
    - Test it: `python3 .claude/hooks/run-capture-tests.py` must end with `all capture cases passed`.
    - It needs `python3`. Without it the hook does nothing, and the main thread files each proposal in `docs/agent-knowledge/PROPOSALS.md` by hand.
-6. **Optional git guard.**
+6. **Optional git guard** (only if the user said yes in Step 0).
    - `mkdir -p .claude/hooks && cp asfritecxflow/hooks/git-guard.sh asfritecxflow/hooks/git-guard.py asfritecxflow/hooks/run-guard-tests.sh asfritecxflow/hooks/cases.txt .claude/hooks/`
    - Merge the entry from `asfritecxflow/hooks/settings-snippet.json` into `.claude/settings.json` under `hooks.PreToolUse` (keep any existing entries).
    - Test it: `bash .claude/hooks/run-guard-tests.sh .claude/hooks/cases.txt` must end with `fail=0`.

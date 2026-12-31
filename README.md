@@ -9,7 +9,7 @@ A way of working for [Claude Code](https://claude.com/claude-code) and [Codex](h
 - **It checks that it understood you.** Every task starts with a short summary in plain words. For a new feature, a bug fix or a long job, it waits for your OK.
 - **It learns your words.** A glossary in your project matches what you call things with their exact names in the code, so the next request goes faster.
 - **It follows a fixed set of steps.** There are nine step lists ("playbooks"), for example for a bug fix, a feature or a review.
-- **It uses helper agents.** Some only read, some only write, and some only review. The main conversation makes the decisions and checks their work.
+- **It uses helper agents.** Some only read, some write, and some only review. The main conversation makes the decisions and checks their work.
 - **It keeps your folder clean.** Every change is made in a separate working copy (a git worktree) until you accept it.
 - **It doesn't lose lessons.** What an agent learns is put in an inbox, and each entry is accepted, rejected or put off with a reason.
 - **You decide what is final.** It asks before it commits, unless you allowed that for long jobs. Merging and pushing always wait for you.
@@ -37,6 +37,8 @@ The Claude Code install asks you about each one:
 - **Edit stop:** Claude is refused when it tries to edit a file directly in your main folder. Changes have to go through a working copy.
 - **Git guard:** blocks git commands that can throw away work, such as `reset`, `restore` and `stash`. You can still run them yourself.
 
+The install tests each one that you choose. Those tests need git 2.28 or newer, and the git guard's test also needs a small tool called `jq`.
+
 In Codex the same two rules are written down, but nothing enforces them.
 
 ## Use
@@ -52,7 +54,7 @@ Small questions and one-line fixes don't need it.
 |---|---|---|
 | `code-digester` | Reads a part of the project and sums it up. The default reader. | no |
 | `deep-analyst` | Works out hard problems that span many files. | no |
-| `research-specialist` | Looks things up on the web, and keeps notes with sources. | no |
+| `research-specialist` | Looks things up on the web, and suggests notes with sources for the project to keep. | no |
 | `code-developer` | Writes code and documents that need decisions. | yes |
 | `bulk-editor` | Makes exact, fully described edits. | yes |
 | `code-reviewer` | Looks for mistakes after every code change. | no |
@@ -62,7 +64,7 @@ Small questions and one-line fixes don't need it.
 
 You can add an expert for each part of your project. `DEPLOY.md` says how.
 
-Each agent's file says which model it uses, in the line that starts with `model`: under `agents/` for Claude Code and under `codex/agents/` for Codex. `deep-analyst` uses the most expensive one, so change that first if cost matters. [`rules/agents-roster.md`](rules/agents-roster.md) explains the choices.
+Each agent's file says which model it uses, in the line that starts with `model`: under `agents/` for Claude Code and under `codex/agents/` for Codex. In Claude Code, `deep-analyst` uses the most expensive one, so change that first if cost matters. [`rules/agents-roster.md`](rules/agents-roster.md) explains the choices.
 
 ## What's in the folder
 
@@ -71,7 +73,7 @@ Each agent's file says which model it uses, in the line that starts with `model`
 | [`DEPLOY.md`](DEPLOY.md), [`DEPLOY-CODEX.md`](DEPLOY-CODEX.md) | The install guides, written for your assistant to follow |
 | `skills/` | The workflow itself, with its playbooks |
 | `agents/` | The nine agents |
-| `rules/` | Five rules that Claude Code loads when they apply |
+| `rules/` | Five rules for Claude Code: two always load, three only when they apply |
 | `hooks/` | The inbox, the two safety stops, and their tests |
 | `knowledge/` | Starter notes: the glossary, the inbox and two research notes |
 | `codex/` | The Codex version of the skill, agents and rules |
