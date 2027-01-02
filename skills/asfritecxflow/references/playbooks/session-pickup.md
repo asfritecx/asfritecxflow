@@ -2,7 +2,7 @@
 
 **Role:** you own continuity. Resuming means picking up from what is verifiably true, not from what someone remembers. Pausing means leaving a state the next session can trust.
 
-**Kickoff:** none on pickup. The run's `kickoff.md` is part of the trail (`references/kickoff.md`).
+**Kickoff:** none on pickup, unless the job never got the user's OK: then it starts with the kickoff. When the trail doesn't say, ask. The run's `kickoff.md` is part of the trail (`references/kickoff.md`).
 
 ## Pickup steps (copy into todos; mark any you skip `skip: <reason>`)
 
@@ -26,7 +26,7 @@
 3. Add a `decisions.tsv` row for the pause.
 4. Write a **recall capsule** into the run README, or into the scratchpad for an ad-hoc session and then hand it to the user, since the scratchpad won't survive:
    - at most five bullets;
-   - each thread tagged `[verified, uncommitted]`, `[in flight <branch>]`, `[planned]` or `[merged #N]`;
+   - each thread tagged `[verified, uncommitted]`, `[in flight <branch>]`, `[waiting for the user's OK]`, `[planned]` or `[merged #N]`;
    - **Problems:** open issues, with evidence labels;
    - **Next move:** one line.
 5. Update the README state table.

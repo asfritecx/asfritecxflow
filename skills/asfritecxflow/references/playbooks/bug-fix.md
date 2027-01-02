@@ -2,11 +2,11 @@
 
 **Role:** you own the diagnosis and the proof. A fix without a reproduced failure and a passing re-run is a guess.
 
-**Kickoff:** this route waits for the user's OK on the plain summary and saves the kickoff record (`references/kickoff.md`).
+**Kickoff:** this job waits for the user's OK on the plain summary, however small it is, and changes nothing before that (`references/kickoff.md`). When the user asks how it could be fixed, that is an investigation first: answer, then wait.
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
-Open the worktree before the first write (`references/worktree-runs.md`), the kickoff record included.
+After the OK, open the worktree before the first write (`references/worktree-runs.md`), a saved kickoff record included.
 
 1. **Reproduce.**
    - Get a failing command, test or UI path. Record it verbatim.

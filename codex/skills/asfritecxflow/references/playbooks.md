@@ -2,13 +2,11 @@
 
 Classify the task, pick one playbook, and copy its steps into the plan. Mark any step you skip as `skip: <reason>`, so skips stay visible. Route again when the user starts a new task.
 
-**Direct route.** A change to one or two files with no design decision needs no playbook. Do it, verify it on the right surface, and report.
-
 The Claude twin keeps one file per playbook, under `.claude/skills/asfritecxflow/references/playbooks/`.
 
 Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-phase · Autonomous run · Session pickup and pause · Docs, skills, rules and agents · Release and publish.
 
-**Every playbook starts with the kickoff** (`kickoff.md`), which picks the route as its third step. Feature, bug fix, multi-phase and autonomous run wait for the user's OK on the plain summary and save the kickoff record as `kickoff.md` in the run folder (a feature or bug fix opens `docs/runs/<YYYY-MM-DD-slug>/` for it alone); an autonomous run asks every question first, because nothing can be asked once it is unattended. Investigation, review, refactor and docs work give the plain summary and start, stopping to ask only when the request reads two ways. A release gives the plain summary and starts the check, which publishes nothing and writes only the release profile and the guardian's own check scripts. It can build or pack the files first, and a project's first release takes longer, because the guardian reads the project first (say so when either holds); publishing waits for the user's yes to the finished check. The Direct route says in one plain line what it will do. A pickup runs no kickoff and re-reads the run's `kickoff.md`.
+**Every playbook starts with the kickoff** (`kickoff.md`), which also picks the route. A job that changes any file waits for the user's OK on the plain summary, however small it is, and changes nothing before that: feature, bug fix, refactor, docs and skills, multi-phase and autonomous run. An autonomous run asks every question first, because nothing can be asked once it is unattended. After the OK, a multi-phase or autonomous run saves the kickoff record as `kickoff.md` in its run folder; another job saves it in `docs/runs/<YYYY-MM-DD-slug>/` when a helper writes the change or the work may outlast the conversation. Investigation and review give the plain summary and start, waiting only on a doubt or when the request reads two ways. When the user asks how or whether something can be done, answer first, with what would change, what would stay out and which helpers would run; their OK to that is the kickoff's OK. A release gives the plain summary and starts the check, which publishes nothing and writes only the release profile and the guardian's own check scripts. It can build or pack the files first, and a project's first release takes longer, because the guardian reads the project first (say so when either holds); publishing waits for the user's yes to the finished check. A pickup runs no kickoff and re-reads the run's `kickoff.md`, unless the job never got the user's OK; when the trail doesn't say, ask.
 
 **Every playbook that writes opens the run's worktree before the first write** (`docs/agent-rules/worktree-agent-dispatch.md`).
 
@@ -19,7 +17,7 @@ Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-pha
 **You own the explanation. Nothing is edited.**
 
 1. Restate the question as sub-questions that evidence can answer.
-2. Use one reader for a simple question. For a complex one, spawn 2–4 parallel explorers: `code-digester`, the matching `<prj>-<domain>-expert`, or `deep-analyst`.
+2. Use one reader for a simple question, or read it yourself; always yourself when it is about a change that would be a small job. For a complex one, spawn 2–4 parallel explorers: `code-digester`, the matching `<prj>-<domain>-expert`, or `deep-analyst`.
 3. All explorers return the same sections: Components, Flow, Files read, Boundaries, Non-obvious, Open questions, NOT COVERED.
 4. Send external facts to `research-specialist`.
 5. Settle any disagreement between explorers in the code yourself, and check every load-bearing claim yourself before you reply.
@@ -75,7 +73,7 @@ Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-pha
 3. Run the reviewers independently, in one wave.
 4. Verify every finding yourself.
 5. Triage the findings with an agreement map (`review-gate.md`).
-6. Deliver the verdict. Fix things only if asked.
+6. Deliver the verdict. Fix things only if asked. When there is something to act on, end with what would change, what would stay out and which helpers would run; the user's yes to that is the kickoff's OK.
 
 ## Multi-phase
 
@@ -163,7 +161,7 @@ Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-pha
 2. Add a trail row.
 3. Write a recall capsule into the README:
    - at most five bullets;
-   - threads tagged `[verified, uncommitted]`, `[in flight <branch>]`, `[planned]` or `[merged #N]`;
+   - threads tagged `[verified, uncommitted]`, `[in flight <branch>]`, `[waiting for the user's OK]`, `[planned]` or `[merged #N]`;
    - problems;
    - the next move.
 
@@ -183,7 +181,7 @@ Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-pha
 
 **You carry messages between the user and `release-guardian`.** You don't judge whether something is fit to go out, and you don't send it. Use this for everything that becomes public, small or large. A push inside a private repository isn't one, unless it starts something public (the release profile names those).
 
-1. Finish the work first: the review gate is closed, the notes are written, and everything that should go out is committed.
+1. Finish the work first: the review gate is closed, the notes are written, and everything that should go out is committed. What is still missing, the version or the notes too, is a job of its own that waits for the user's OK.
 2. Spawn `release-guardian` with what goes out, where, and the commands the project uses. Leave out what you think of it. Use `fork_turns: "none"` and no model or effort override, so that it runs at its own tier.
 3. Act on its answer.
    - `NEEDS_CONTEXT`: get what it asks for: from the user what only they know, from `research-specialist` a missing fact about a registry or a host. Then use `collaboration.followup_task` with the same agent.

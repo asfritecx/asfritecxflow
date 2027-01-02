@@ -10,11 +10,14 @@ The main thread owns scope, decisions, integration and the final answer. It may 
 
 ## Kick off first
 
-Don't assume the user is a software engineer. Start every new task with the kickoff in `references/kickoff.md`; it picks the route as its third step:
+Don't assume the user is a software engineer. Start every new task with the kickoff in `references/kickoff.md`, however small the task. It also picks the route:
 
 - Read the glossary, `docs/agent-knowledge/glossary.md` and the area files it lists, and turn the request into this project's exact terms.
-- Tell the user in plain language what you understood, and ask only what the code can't answer.
-- Wait for their OK on a feature, a bug fix, a multi-phase run or an autonomous run. On any other route, start: a Direct job gets one plain line, and a session pickup re-reads the run's `kickoff.md` instead.
+- Question the request before you plan it: is it true, is it there already, is there a simpler way, is it worth its cost?
+- Tell the user in plain language what you understood and how you will do it, and ask only what the code can't answer.
+- **Before a job changes any file, wait for the user's OK, however small the change.** Waiting means ending your reply there. A job that only reads starts after the summary, unless you doubt the request or it reads two ways.
+- **A question gets its answer first.** When the user asks how or whether something can be done, answer that, and change files only after their OK.
+- `references/kickoff.md` § The gate has the details, and what holds for an autonomous run, a release and a session pickup.
 - Add every term you learn to the glossary, without asking.
 
 Exact terms go in the kickoff record and the briefs. Replies to the user stay in everyday words for the whole run.
@@ -25,10 +28,9 @@ Classify the task, pick one playbook, and copy its steps into the todo list verb
 
 | The task is… | Playbook |
 |---|---|
-| One or two files, no design decision | **Direct:** do it, verify it on the right surface, report. No playbook needed. |
 | "How does X work / where is / why does" | `references/playbooks/investigation.md` |
 | Something is broken | `references/playbooks/bug-fix.md` |
-| New behavior | `references/playbooks/feature.md` |
+| New or changed behavior, look, text or settings, or a library update | `references/playbooks/feature.md` |
 | Same behavior, simpler code | `references/playbooks/refactor.md` |
 | Judge existing work (a branch, diff, PR or design) | `references/playbooks/review.md` |
 | Two or more subsystems, or dependent milestones | `references/playbooks/multi-phase.md` |
@@ -37,13 +39,17 @@ Classify the task, pick one playbook, and copy its steps into the todo list verb
 | Skills, rules, agents, docs | `references/playbooks/docs-and-skills.md` |
 | Anything that becomes public: a release, a package, a deploy, a push to a public repository, text in a public place | `references/playbooks/release.md` |
 
+Route by the kind of job, never by how small it is: a small bug is a bug fix. When nothing fits, take the nearest one. A small job skips the playbook steps it doesn't need, each with its reason, but never the kickoff.
+
+**A small job runs at most one helper.** Small means one or two files, no design decision, and no trigger for a second reviewer (`references/review-gate.md`). Make the change yourself, and check yourself whether a skill, rule or note describes what changed: no reader, no writer, no auditor. When code changed, a one-line fix included, one `code-reviewer` looks at it; a second look by it after a fix still counts as one helper. A change of wording alone gets none, also when the words stand in a code file. The size decides, not the wish for a helper: if a job this size seems to need another one, say which and why in the summary, and let the user decide.
+
 Principles fire on triggers, such as the second failed fix or adding structure. They are listed in `references/principles.md`.
 
 Always:
 - Check the branch (your project's branch notes in CLAUDE.md, if any).
 - Change files only in a worktree, opened before the first write (`references/worktree-runs.md`).
 - Preserve unrelated work already in the tree.
-- After the kickoff, ask the user only about a material choice, a destructive action, an external mutation or expanded authority.
+- After the kickoff, ask the user only about a material choice, a destructive action, an external mutation, expanded authority, or a summary that turned out wrong.
 - Settle an observable fact with a quick experiment instead of asking.
 
 ## Contracts
@@ -122,7 +128,7 @@ Model and effort tiers live only in `.claude/rules/agents-roster.md`.
   - Prefer a runnable check over prose.
   - Read-only reports must use plain relative `path:line` citations. Treat anything else as malformed evidence to correct or verify independently.
 - **Keep guidance current after a change lands.**
-  - Audit the touched skills, rules and knowledge notes: the owning `<prj>-<domain>-expert` for a single domain, or `skill-auditor` for a cross-domain change (`references/skill-staleness-audit.md`).
+  - Audit the touched skills, rules and knowledge notes: yourself on a small job, otherwise through the owning `<prj>-<domain>-expert` for a single domain, or `skill-auditor` for a cross-domain change (`references/skill-staleness-audit.md`).
   - Clear the knowledge-proposals inbox: validate each entry, then apply, reject or defer it (`references/knowledge-proposals.md`). Do this after the review gate, since fixes can falsify a proposal.
   - When a confirmed defect exposes a durable invariant, prefer a mechanism over prose, then consider a rule (`references/rule-capture.md`).
 
@@ -142,9 +148,11 @@ Model and effort tiers live only in `.claude/rules/agents-roster.md`.
   - an account of every dispatched agent.
 - **Style.** Write plain sentences in everyday words, not symbol-speak (`references/kickoff.md` § Writing to the user). "No" and "not verified" are acceptable answers. Never claim verification you didn't perform.
 
-## When NOT to use
+## When NOT to use helpers
 
-Skip the fan-out for single-fact lookups, a one-line edit, or anything answerable from context already in the conversation. If you'd finish faster yourself, do that. Publishing is the exception: it goes through `release-guardian`, however small.
+This section never cancels the kickoff, least of all when the user calls `/asfritecxflow` by name.
+
+Skip the fan-out for single-fact lookups, a one-line edit, or anything answerable from context already in the conversation. If you'd finish faster yourself, do that. Two things stay: the `code-reviewer` after a code change, and publishing, which goes through `release-guardian`, however small.
 
 ## Adding a house subagent
 
@@ -163,7 +171,7 @@ Skip the fan-out for single-fact lookups, a one-line edit, or anything answerabl
 - **`references/worktree-runs.md`:** re-check it and `.claude/rules/worktree-agent-dispatch.md` together, and when `.claude/hooks/worktree-only.{sh,py}` (if installed) or the worktrees page of the Claude Code docs changes. The one line that points to it stands in every playbook that writes. After an edit of the hook, run `python3 .claude/hooks/run-edit-stop-tests.py`.
 - **The playbooks, `references/brief-contract.md` and `references/principles.md`:** re-check when the router table, a brief field or a principle name changes. The playbooks cite principles by name.
 - **`references/skill-staleness-audit.md`:** re-check when the Skill map, the domain-expert pattern or `skill-auditor`'s Output changes.
-- **Kickoff and glossary:** `references/kickoff.md`, the "Kick off first" section above, the **Kickoff** line at the top of each playbook, the glossary lines in `references/brief-contract.md`, `references/knowledge-proposals.md`, `references/skill-staleness-audit.md` and `house-agent-contract`, and `docs/agent-knowledge/glossary.md` with its area files and its row in `docs/agent-knowledge/INDEX.md` move together. `scripts/check-glossary.py` has an identical copy in the Codex skill, if that is installed. Re-check the gate table in `references/kickoff.md` when the router table changes.
+- **Kickoff and glossary:** `references/kickoff.md`, the "Kick off first" section above, the **Kickoff** line at the top of each playbook, the glossary lines in `references/brief-contract.md`, `references/knowledge-proposals.md`, `references/skill-staleness-audit.md` and `house-agent-contract`, and `docs/agent-knowledge/glossary.md` with its area files and its row in `docs/agent-knowledge/INDEX.md` move together. `scripts/check-glossary.py` has an identical copy in the Codex skill, if that is installed. Re-check the gate table in `references/kickoff.md` when the router table changes: every playbook has its place in one row, and its **Kickoff** line says the same as that row.
 - **Release:** `references/playbooks/release.md`, `references/release-types.md`, `.claude/agents/release-guardian.md` and `docs/agent-knowledge/release-profile.md` move together. `references/release-types.md` has an identical copy in the Codex skill, if that is installed.
 - **`references/rule-capture.md`:** re-check when the rule shape or the `docs/agent-rules/` mirror convention changes. Its open list, `docs/agent-knowledge/open-suggestions.md`, has its own rules at the top.
 - **Skill map:** keep it curated as skills are added, renamed or removed. Never copy skill descriptions into it.

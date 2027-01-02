@@ -115,10 +115,10 @@ A confirmed finding that teaches a durable, file-tied lesson may also become a r
 
 ## When to run which
 
-- **Always after a code-changing wave:** `code-reviewer`, after your own inspection and checks. The one exception is the last guard-only wave (§ Verdict binding, the stop rule).
+- **Always after a code-changing wave:** `code-reviewer`, after your own inspection and checks. There are two exceptions: the last guard-only wave (§ Verdict binding, the stop rule), and a small job that changes wording alone. On a small job it is the only helper (`SKILL.md` § Route first).
 - **Add `adversarial-reviewer` and the model-diverse second opinion** (§ Model-diverse second opinion) when the change embodied a material design choice (new pattern, schema change, security-sensitive path, concurrency or caching boundary) or the user asks to challenge the approach.
 - **Before code, on a plan document**, whenever the plan adds a table, a storage format or a lock order, or a phase spec carries more than a few design decisions, and for any phase that changes when a save may be sent again or what two saves at once may do: `adversarial-reviewer` plus the model-diverse second opinion read the plan itself. The triage edits the plan, not code. A finding costs a sentence there and a fix wave later.
-- **Docs-only changes** (skills, rules, docs markdown) may get a lighter editorial check instead of the full gate; code changes always get the defect pass.
+- **Docs-only changes** (skills, rules, docs markdown) may get a lighter editorial check instead of the full gate; code changes always get the defect pass. A small job that changes wording alone needs no reviewer, also when the words stand in a code file (`SKILL.md` § Route first).
 - **Zero repo changes** → no gate.
 
 In multi-phase runs (`references/playbooks/multi-phase.md`) the gate runs per phase on that phase's delta, and each phase's verdict is bound to its own tree state.

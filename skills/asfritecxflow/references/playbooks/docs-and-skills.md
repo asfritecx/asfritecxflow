@@ -2,11 +2,11 @@
 
 **Role:** you own reader load. Every line in a skill, rule or agent body is context some future session pays for, so keep only prose that changes a decision.
 
-**Kickoff:** give the plain summary and start. Stop to ask only when the request reads two ways (`references/kickoff.md`).
+**Kickoff:** this job waits for the user's OK on the plain summary, however small it is, and changes nothing before that (`references/kickoff.md`). Notes under `docs/agent-knowledge/` need no OK.
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
-Open the worktree before the first write (`references/worktree-runs.md`), unless the run changes only notes under `docs/agent-knowledge/`.
+After the OK, open the worktree before the first write (`references/worktree-runs.md`), unless the run changes only notes under `docs/agent-knowledge/`.
 
 1. **Find the owner.** Work out which file owns the fact and change it there. Point to paths rather than restating them elsewhere.
    - Model tiers live only in `.claude/rules/agents-roster.md`.

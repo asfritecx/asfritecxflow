@@ -2,7 +2,7 @@
 
 **Role:** you own the verdict, not the fixes. The user asked for a judgment on existing work, such as a branch, a diff, a PR or a design.
 
-**Kickoff:** give the plain summary and start. Stop to ask only when the request reads two ways (`references/kickoff.md`).
+**Kickoff:** give the plain summary and start. Wait only when you doubt the request or it reads two ways (`references/kickoff.md`).
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
@@ -19,7 +19,7 @@
 4. **Verify every finding in code yourself.**
 5. **Triage** into Act on / Consider / Noted / Dismissed, apply the filters, and build the agreement map (`references/review-gate.md`).
 6. **Dispose of knowledge proposals** the panel returned: validate each, then apply, reject or defer it (`references/knowledge-proposals.md`). Reviewers' reports usually end with `none`; check that they did.
-7. **Deliver the verdict.** Fix things only if the user asks. If they do, switch to the bug-fix or feature playbook for the fixes.
+7. **Deliver the verdict.** Fix things only if the user asks. If they do, switch to the bug-fix or feature playbook for the fixes. When there is something to act on, end the verdict with what would change, what would stay out and which helpers would run. Their yes to that is the kickoff's OK.
 
 ## Done when
 

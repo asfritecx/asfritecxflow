@@ -12,7 +12,7 @@ Search changed paths and key symbols across:
 - `docs/agent-knowledge/glossary.md` and its area files (`docs/agent-knowledge/glossary/*.md`), for entries whose term or `Where:` path the change renamed, moved or removed (`python3 .agents/skills/asfritecxflow/scripts/check-glossary.py .` lists those whose path or name is gone);
 - `AGENTS.md` for root-level architecture claims.
 
-Use the owning `<prj>-<domain>-expert` when one domain clearly owns the change. Use `skill-auditor` for cross-domain or unowned changes. Auditors are read-only: they return evidence and exact edit specifications. A writer or the main thread applies confirmed updates.
+On a small job the main thread checks this itself and sends no auditor. Otherwise use the owning `<prj>-<domain>-expert` when one domain clearly owns the change. Use `skill-auditor` for cross-domain or unowned changes. Auditors are read-only: they return evidence and exact edit specifications. A writer or the main thread applies confirmed updates.
 
 ## Audit brief
 

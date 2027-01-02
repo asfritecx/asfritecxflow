@@ -2,11 +2,12 @@
 
 A way of working for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) on real projects. You describe what you want in everyday words. The assistant repeats it back, plans it, gives well-defined pieces to helper agents, has the result reviewed, and tells you plainly what it did and didn't check.
 
-**Last updated: 2027-01-02.** New: the release guardian, which checks everything before it becomes public.
+**Last updated: 2027-01-02.** New: it questions a request before it starts, and it changes nothing before your OK, however small the job.
 
 ## What it does
 
-- **It checks that it understood you.** Every task starts with a short summary in plain words. For a new feature, a bug fix or a long job, it waits for your OK.
+- **It checks that it understood you.** Every task starts with a short summary in plain words, which also says how it will be done and which helpers will run. Before it changes any file, it waits for your OK, however small the change.
+- **It questions the request.** Is the fault really there? Does the thing exist already? Is there a simpler way? If it has a doubt, it tells you first, with the reason. When you ask how something could be done, you get an answer, not a change.
 - **It learns your words.** A glossary in your project matches what you call things with their exact names in the code, so the next request goes faster.
 - **It follows a fixed set of steps.** There are ten step lists ("playbooks"), for example for a bug fix, a feature or a review.
 - **It uses helper agents.** Some only read, some write, and some only review. The main conversation makes the decisions and checks their work.
@@ -47,7 +48,7 @@ In Codex the same two rules are written down, but nothing enforces them.
 - **Claude Code:** type `/asfritecxflow` and what you want, for example `/asfritecxflow The export button does nothing on my phone`.
 - **Codex:** mention `$asfritecxflow` in your request.
 
-Small questions and one-line fixes don't need it. Anything that becomes public does, however small.
+Small questions and one-line fixes don't need it. Anything that becomes public does, however small. When you start it by name, it always tells you first what it understood.
 
 ### Your private words
 

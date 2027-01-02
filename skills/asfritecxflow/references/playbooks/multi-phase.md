@@ -2,7 +2,7 @@
 
 **Role:** you own the plan and the verdicts, never the code. Writers land each phase. You sequence the phases, verify each one, and carry facts forward. A phase is an integration checkpoint, not an approval stop. This file is the single source for the phased protocol.
 
-**Kickoff:** this route waits for the user's OK on the plain summary and saves the kickoff record (`references/kickoff.md`). The record goes in the run folder.
+**Kickoff:** this job waits for the user's OK on the plain summary, then saves the kickoff record in the run folder (`references/kickoff.md`).
 
 Contents: Entry criteria · Steps · Phase spec · Per-phase cycle · `decisions.tsv` · Testing bar · Done when · Reply shape.
 

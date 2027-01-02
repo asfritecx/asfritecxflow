@@ -2,11 +2,11 @@
 
 **Role:** you own behavior preservation. A refactor that changes behavior is a feature or a bug, so it can't be reported as a refactor.
 
-**Kickoff:** give the plain summary and start. Stop to ask only when the request reads two ways (`references/kickoff.md`).
+**Kickoff:** this job waits for the user's OK on the plain summary, however small it is, and changes nothing before that (`references/kickoff.md`).
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
-Open the worktree before the first write (`references/worktree-runs.md`).
+After the OK, open the worktree before the first write (`references/worktree-runs.md`).
 
 1. **Name the goal.** Say what gets simpler, and measure it: fewer call sites, fewer lines, one owner instead of three.
 2. **Pin the behavior first.**

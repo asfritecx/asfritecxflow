@@ -10,7 +10,7 @@ Code changes rot documentation silently. After a run changes behavior, adds a fe
 
 ## Who runs it
 
-One read-only auditor, in this order of preference:
+On a small job (`SKILL.md` § Route first) you check this yourself and send no auditor. Otherwise one read-only auditor, in this order of preference:
 
 1. The touched subsystem's `<prj>-<domain>-expert` if exactly one domain owns the change and a matching expert exists (e.g. `shop-billing-expert` for a billing change).
 2. `skill-auditor` — for cross-domain changes, undomained changes, or a single domain without a matching expert. Its definition carries the full deliverables contract, so the brief stays short.

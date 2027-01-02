@@ -2,13 +2,13 @@
 
 **Role:** you own the design and the integration. Writers build units; you decide the shape and prove the whole works.
 
-**Kickoff:** this route waits for the user's OK on the plain summary and saves the kickoff record (`references/kickoff.md`).
+**Kickoff:** this job waits for the user's OK on the plain summary, however small it is, and changes nothing before that (`references/kickoff.md`).
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
 1. **Scope.**
    - Check the branch (your project's branch notes in CLAUDE.md, if any).
-   - Open the worktree before the first write (`references/worktree-runs.md`), the kickoff record included.
+   - After the OK, open the worktree before the first write (`references/worktree-runs.md`), a saved kickoff record included.
    - Pick the skills from the Skill map in `SKILL.md`.
    - Digest the touched subsystems with readers.
 2. **Name the data shape first:** the tables, columns, types and interfaces the feature adds or changes. Write it as an interface block.

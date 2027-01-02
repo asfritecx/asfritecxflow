@@ -8,7 +8,7 @@
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 
-1. **Finish the work first.** The review gate is closed, the version and the notes are written, and everything that should go out is committed. A release isn't the place to fix things.
+1. **Finish the work first.** The review gate is closed, the version and the notes are written, and everything that should go out is committed. What is still missing, the version or the notes too, is a job of its own that waits for the user's OK. A release isn't the place to fix things.
 2. **Brief `release-guardian`** (`references/brief-contract.md`) with what goes out, where, and the commands the project uses. Leave out what you think of it: no "already checked", no "only a small change". Let it run at its own tier: no per-call `model` or `effort`.
 3. **Act on its answer.**
    - `NEEDS_CONTEXT`: get what it asks for. Ask the user what only they know. A missing fact about a registry or a host goes to `research-specialist`. Then go on with the same agent through `SendMessage`.

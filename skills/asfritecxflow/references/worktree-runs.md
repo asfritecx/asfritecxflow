@@ -2,7 +2,7 @@
 
 Every change is made in a worktree. Why, and the exceptions: `.claude/rules/worktree-agent-dispatch.md`. This file says how.
 
-1. **Open it before the first write**, the kickoff record included.
+1. **Open it before the first write**, a saved kickoff record included. On a job that waits for the user's OK, open it after that OK.
    - `<main>` is the project's main branch, whatever its name. `git fetch`, then start from the copy of it that holds everything: the local one, or the remote's when it is ahead (`git merge-base --is-ancestor <main> origin/<main>`). When each has commits that the other lacks, ask. Without a remote, use the local one.
    - `git worktree add --no-track -b <type>/<slug> .claude/worktrees/<slug> <that copy>`, then `EnterWorktree` with that path. `.claude/worktrees/` must be in the project's `.gitignore`.
    - Work that continues an existing branch uses `git worktree add .claude/worktrees/<slug> <branch>`, or enters the worktree that already holds it. Never switch the main checkout's branch.

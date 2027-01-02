@@ -9,11 +9,14 @@ Keep the main thread responsible for scope, decisions, integration, and the fina
 
 ## Kick off first
 
-Don't assume the user is a software engineer. Start every new task with the [kickoff](references/kickoff.md); it picks the route as its third step:
+Don't assume the user is a software engineer. Start every new task with the [kickoff](references/kickoff.md), however small the task. It also picks the route:
 
 - Read the glossary, `docs/agent-knowledge/glossary.md` and the area files it lists, and turn the request into this project's exact terms.
-- Tell the user in plain language what you understood, and ask only what the code can't answer.
-- Wait for their OK on a feature, a bug fix, a multi-phase run or an autonomous run. On any other route, start: a Direct job gets one plain line, and a session pickup re-reads the run's `kickoff.md` instead.
+- Question the request before you plan it: is it true, is it there already, is there a simpler way, is it worth its cost?
+- Tell the user in plain language what you understood and how you will do it, and ask only what the code can't answer.
+- **Before a job changes any file, wait for the user's OK, however small the change.** Waiting means ending your reply there. A job that only reads starts after the summary, unless you doubt the request or it reads two ways.
+- **A question gets its answer first.** When the user asks how or whether something can be done, answer that, and change files only after their OK.
+- The [kickoff](references/kickoff.md), The gate, has the details, and what holds for an autonomous run, a release and a session pickup.
 - Add every term you learn to the glossary, without asking.
 
 Exact terms go in the kickoff record and the briefs. Replies to the user stay in everyday words for the whole run.
@@ -23,7 +26,7 @@ Exact terms go in the kickoff record and the briefs. Replies to the user stay in
 Classify the task, then pick one playbook from [playbooks](references/playbooks.md):
 - investigation;
 - bug fix;
-- feature;
+- feature: new or changed behavior, look, text or settings, or a library update;
 - refactor;
 - review;
 - multi-phase;
@@ -32,7 +35,11 @@ Classify the task, then pick one playbook from [playbooks](references/playbooks.
 - docs, skills, rules and agents;
 - release: anything that becomes public.
 
-Copy its steps into the plan, and mark any step you skip `skip: <reason>`. A change to one or two files with no design decision takes the Direct route: do it, verify it on the right surface, and report. [Principles](references/principles.md) lists the triggers that change a decision.
+Copy its steps into the plan, and mark any step you skip `skip: <reason>`. [Principles](references/principles.md) lists the triggers that change a decision.
+
+Route by the kind of job, never by how small it is: a small bug is a bug fix. When nothing fits, take the nearest one. A small job skips the playbook steps it doesn't need, each with its reason, but never the kickoff.
+
+**A small job runs at most one helper.** Small means one or two files, no design decision, and no trigger for a second reviewer ([review gate](references/review-gate.md)). Make the change yourself, and check yourself whether a skill, rule or note describes what changed: no reader, no writer, no auditor. When code changed, a one-line fix included, one `code-reviewer` looks at it; a second look by it after a fix still counts as one helper. A change of wording alone gets none, also when the words stand in a code file. The size decides, not the wish for a helper: if a job this size seems to need another one, say which and why in the summary, and let the user decide.
 
 ## Start with scope
 
@@ -83,7 +90,7 @@ Writers own only the files named in their brief. Readers may propose edits or kn
 After any code-changing wave:
 
 1. Inspect the delta and run proportionate checks (`<your typecheck>`, `<your lint>`, `<your unit tests>`, targeted tests).
-2. Dispatch `code-reviewer` for an independent defect review.
+2. Dispatch `code-reviewer` for an independent defect review. On a small job it is the only helper.
 3. Also dispatch `adversarial-reviewer` when the change includes a material design or approach choice, a schema change, a security-sensitive path, or a concurrency or caching boundary, or when the user asks to challenge the approach.
 4. Triage the findings into Act on, Consider, Noted or Dismissed, record who raised each one, and fix the confirmed issues that fall within the authorized scope.
 5. Bind each verdict to the tree it saw: HEAD, the diff hash and the untracked files. A later edit voids the verdict, so rerun the affected checks and the review as needed.
@@ -98,7 +105,7 @@ Nothing becomes public past `release-guardian`: a release, a package, a deploy, 
 
 ## Keep project guidance current
 
-After implementation, audit the touched domain skills and explicitly loaded rules for stale claims. Use the owning `<prj>-<domain>-expert` for a single domain or `skill-auditor` for cross-domain changes. Apply confirmed docs updates in the same authorized task. Read [skill staleness audit](references/skill-staleness-audit.md).
+After implementation, audit the touched domain skills and explicitly loaded rules for stale claims. On a small job, check this yourself. Otherwise use the owning `<prj>-<domain>-expert` for a single domain or `skill-auditor` for cross-domain changes. Apply confirmed docs updates in the same authorized task. Read [skill staleness audit](references/skill-staleness-audit.md).
 
 Then clear the knowledge-proposals inbox, `docs/agent-knowledge/PROPOSALS.md`: validate every entry and apply, reject or defer it with a reason ([knowledge proposals](references/knowledge-proposals.md)). Add entries by hand as agents return, since Codex has no capture hook.
 

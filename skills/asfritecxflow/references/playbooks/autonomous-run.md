@@ -2,7 +2,7 @@
 
 **Role:** you own the finish condition. The user asked for unattended iteration, such as "keep going until the tests pass", "fix all lint errors" or "loop until X", so the run has to know when to stop on its own.
 
-**Kickoff:** this route waits for the user's OK and saves the kickoff record. Ask every question now, because nothing can be asked once the run is unattended (`references/kickoff.md`).
+**Kickoff:** this job waits for the user's OK on the plain summary, then saves the kickoff record. Ask every question now, because nothing can be asked once the run is unattended (`references/kickoff.md`).
 
 ## Steps (copy into todos; mark any you skip `skip: <reason>`)
 

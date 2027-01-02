@@ -57,4 +57,4 @@ List the dismissed findings in the finish report.
 
 In the Claude runtime the same trigger that adds `adversarial-reviewer` also adds a second-model rerun of the `code-reviewer` brief. Codex has no equivalent lane configured. Fix confirmed issues that fall within the user's authorized scope, rerun affected checks, and seek another independent pass when the fix materially changes behavior.
 
-Do not use review as an automatic approval stop. Ask the user only when a finding exposes a product decision, destructive action, or authority not already granted. Documentation-only changes may use a lighter editorial check, but code changes always receive the independent defect pass.
+Do not use review as an automatic approval stop. Ask the user only when a finding exposes a product decision, destructive action, or authority not already granted. Documentation-only changes may use a lighter editorial check, but code changes always receive the independent defect pass. A small job that changes wording alone needs no reviewer, also when the words stand in a code file.

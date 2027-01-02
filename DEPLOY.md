@@ -109,7 +109,7 @@ README.md, LICENSE and `codex/` are not installed by this runbook.
 A SessionStart hook can echo one line so every session opens with the contract in view (the inbox hook from Path A step 5b already adds its own line while proposals are pending), for example:
 
 ```
-asfritecxflow: kick off first (plain summary, glossary in docs/agent-knowledge/glossary.md); main thread owns scope, decisions and the final answer; delegate bounded work to house agents (.claude/agents); code-reviewer after code changes; shared knowledge in docs/agent-knowledge (agents propose, a hook files each proposal in PROPOSALS.md, you dispose of every one)
+asfritecxflow: kick off first (plain summary, glossary in docs/agent-knowledge/glossary.md) and change no file before the user's OK, however small the job; main thread owns scope, decisions and the final answer; delegate bounded work to house agents (.claude/agents); code-reviewer after code changes; shared knowledge in docs/agent-knowledge (agents propose, a hook files each proposal in PROPOSALS.md, you dispose of every one)
 ```
 
 ---

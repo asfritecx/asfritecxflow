@@ -100,7 +100,7 @@ The TOMLs restrict web and MCP use by instruction only: readers and writers are 
 Codex supports project `SessionStart` hooks, but project hooks need a trust review and changed hooks are skipped until trusted. Add one only if the project wants a persistent reminder, for example:
 
 ```text
-asfritecxflow: kick off first (plain summary, glossary in docs/agent-knowledge/glossary.md), then route to a playbook; the parent owns scope, decisions and the final answer; brief bounded agents; review every code-changing wave; shared knowledge in docs/agent-knowledge (agents propose, file each proposal in PROPOSALS.md, dispose of every one)
+asfritecxflow: kick off first (plain summary, glossary in docs/agent-knowledge/glossary.md) and change no file before the user's OK, however small the job, then route to a playbook; the parent owns scope, decisions and the final answer; brief bounded agents; review every code-changing wave; shared knowledge in docs/agent-knowledge (agents propose, file each proposal in PROPOSALS.md, dispose of every one)
 ```
 
 Don't disable the project's whole hook feature just to avoid a trust prompt.
