@@ -13,4 +13,5 @@ The notes are available to both runtimes only when opened explicitly. They are n
 
 - [Claude Code subagents, skills, hooks and workflows](claude-code-subagents.md)
 - [Claude Code worktrees and hook guards](claude-code-worktrees-and-hook-guards.md): what a session in a worktree can and can't touch, where hooks run from, and how to build a guard that holds, a check before each commit included.
+- [Release safety](release-safety.md): per type of release, what leaks, what publishes by itself, what can be taken back, and the commands that publish.
 - `<library-topic>.md` — `<one-line scope>` (add a row per note)

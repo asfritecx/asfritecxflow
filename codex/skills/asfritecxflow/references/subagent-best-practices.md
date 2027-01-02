@@ -29,6 +29,7 @@ Project custom agents live in `.codex/agents/*.toml`. Each declares `name`, `des
 | `deep-analyst` | `gpt-6-astra` / high | Difficult multi-file reasoning, read-only. |
 | `code-reviewer`, `adversarial-reviewer`, your specialist writers, if any | `gpt-6-sol` / high | Reviewers are read-only; writers stay within specialist boundaries. |
 | `bulk-editor` | `gpt-6-luna` / max | Fully specified mechanical edits only. |
+| `release-guardian` | `gpt-6-sol` / xhigh | Checks everything that becomes public, and publishes it after the user's go-ahead. Writes only the release profile and its own small check scripts. |
 
 This routing follows [OpenAI's model selection guidance](https://developers.openai.com/api/docs/guides/model-selection): Sol for coding and judgment, Luna for scoped work, and Astra for difficult analysis. Keep the configured reasoning efforts stable when comparing model changes. `bulk-editor` uses Luna / max because the runtime model catalog did not offer its originally intended effort tier for Luna. The installer may adjust these tiers to the models your runtime offers.
 

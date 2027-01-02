@@ -1,6 +1,6 @@
 # Domain-expert agent template
 
-Copy this to spin up a **domain-pinned roster agent** — a read-only reader scoped to one subsystem, modelled on the house tier agents. These are the project-specific counterparts to the eight generic house tiers (`code-digester`, `deep-analyst`, `code-developer`, `bulk-editor`, `research-specialist`, `skill-auditor`, `code-reviewer`, `adversarial-reviewer`), and closest to `code-digester`: same read-only posture and pinned model and effort, but carrying one domain's invariants in the body so the orchestrator can route domain threads to a specialist instead of the generalist digester.
+Copy this to spin up a **domain-pinned roster agent** — a read-only reader scoped to one subsystem, modelled on the house tier agents. These are the project-specific counterparts to the nine generic house tiers (`code-digester`, `deep-analyst`, `code-developer`, `bulk-editor`, `research-specialist`, `skill-auditor`, `code-reviewer`, `adversarial-reviewer`, `release-guardian`), and closest to `code-digester`: same read-only posture and pinned model and effort, but carrying one domain's invariants in the body so the orchestrator can route domain threads to a specialist instead of the generalist digester.
 
 Read this when adding a per-subsystem expert. For the general agent-authoring procedure (frontmatter fields, registry pickup, smoke-test), see `adding-a-subagent.md`; for the sourced design rationale, `subagent-best-practices.md`. `asfritecxflow-sync` can draft one for you.
 

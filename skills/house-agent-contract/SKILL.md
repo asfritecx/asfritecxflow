@@ -1,6 +1,6 @@
 ---
 name: house-agent-contract
-description: Shared operating contract preloaded into the project's read-only house subagents (code-digester, the reviewers, deep-analyst, skill-auditor, any <prj>-<domain>-expert) via their skills frontmatter. It covers the read-only rule, the evidence labels, the timebox, citation form and knowledge proposals. It is for preloaded agents only; the main thread uses /asfritecxflow instead.
+description: Shared operating contract preloaded into the project's read-only house subagents (code-digester, the reviewers, deep-analyst, skill-auditor, any <prj>-<domain>-expert) and into release-guardian, whose body widens the read-only rule, via their skills frontmatter. It covers the read-only rule, the evidence labels, the timebox, citation form and knowledge proposals. It is for preloaded agents only; the main thread uses /asfritecxflow instead.
 user-invocable: false
 ---
 

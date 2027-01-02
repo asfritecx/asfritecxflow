@@ -18,6 +18,12 @@ Part of the [project glossary](../glossary.md), which owns the entry shapes and 
 - **knowledge proposal** — A note update an agent suggests. It goes to an inbox, and the main thread applies, rejects or defers it. Where: `docs/agent-knowledge/PROPOSALS.md`, `.claude/skills/asfritecxflow/references/knowledge-proposals.md`. (2026-12-21)
 - **reflect pass** — The look back at the end of a multi-phase run: what cost time, and which rules would prevent it. You approve each suggestion. Where: `.claude/skills/asfritecxflow/references/rule-capture.md`. (2026-12-30)
 - **open list** — The one list of suggestions from all look-backs that you haven't answered, with the known small faults. A row passed over twice is closed. Where: `docs/agent-knowledge/open-suggestions.md`. (2026-12-30)
+- **release guardian** — The agent that checks everything before it becomes public, and then publishes it after your yes. Where: `.claude/agents/release-guardian.md`. (2027-01-01)
+- **release profile** — The note on what this project publishes, where, and what may be let through. Where: `docs/agent-knowledge/release-profile.md`. (2027-01-01)
+- **leak check** — The guardian's look inside what goes out, for private details, private words and keys. Where: "How to look" in `.claude/skills/asfritecxflow/references/release-types.md`. (2027-01-02)
+- **check script** — A small program, fewer than 300 lines, that the guardian writes for one project, so that the next check is shorter. Where: "Your scripts" in `.claude/skills/asfritecxflow/references/release-types.md`. (2027-01-02)
+- **READY** — The guardian's answer that exact files and commands were checked and nothing was found. Your yes counts for what it lists, and for nothing else. It holds for a day. Where: "Output" in `.claude/agents/release-guardian.md`. (2027-01-02)
+- **private words** — Your own list of words that must never go out, in a file outside every project. Where: described in `docs/agent-knowledge/release-profile.md`. (2027-01-01)
 - **main checkout** — The project folder you open and build from. It stays on the main branch, without unfinished work. Where: `.claude/rules/worktree-agent-dispatch.md`. (2026-12-30)
 
 ## Engineering terms
@@ -34,5 +40,6 @@ Part of the [project glossary](../glossary.md), which owns the entry shapes and 
 
 - **kickoff record** vs **brief** — The record is the request in exact terms, written once per run. A brief is the instruction sheet for one agent, and draws on the record. (2026-12-21)
 - **reader** vs **writer** — A reader agent only looks and reports. A writer agent changes files, and only the ones its brief names. (2026-12-21)
+- **review gate** vs **leak check** — The review gate looks for mistakes in a change. The leak check looks for private things in the finished files. (2027-01-01)
 - **main checkout** vs **worktree** — The main checkout is your own folder and stays clean. A worktree is the run's folder, removed after its work is merged. (2026-12-30)
 - **knowledge proposal** vs **suggestion** — A proposal corrects or adds a note, and the main thread decides. A suggestion changes how the work is done, and you decide. (2026-12-30)

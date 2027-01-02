@@ -37,6 +37,7 @@
 | Feature, bug fix, multi-phase | Plain summary and questions, then **wait for the user's OK**. Save the record. |
 | Autonomous run | The same, and every question is asked now: nothing can be asked once the run is unattended. |
 | Investigation, review, refactor, docs and skills | Plain summary, then start. Stop to ask only when the request reads two ways. |
+| Release | Plain summary, then start the check, which publishes nothing. Publishing waits for the user's yes to the finished check, whatever was agreed before. |
 | Direct | One plain line saying what you will do, then do it. |
 | Session pickup | No kickoff. Re-read the run's `kickoff.md`. Work the message adds gets a spec before code (see When it runs). |
 

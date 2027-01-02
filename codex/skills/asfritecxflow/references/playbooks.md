@@ -6,9 +6,9 @@ Classify the task, pick one playbook, and copy its steps into the plan. Mark any
 
 The Claude twin keeps one file per playbook, under `.claude/skills/asfritecxflow/references/playbooks/`.
 
-Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-phase · Autonomous run · Session pickup and pause · Docs, skills, rules and agents.
+Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-phase · Autonomous run · Session pickup and pause · Docs, skills, rules and agents · Release and publish.
 
-**Every playbook starts with the kickoff** (`kickoff.md`), which picks the route as its third step. Feature, bug fix, multi-phase and autonomous run wait for the user's OK on the plain summary and save the kickoff record as `kickoff.md` in the run folder (a feature or bug fix opens `docs/runs/<YYYY-MM-DD-slug>/` for it alone); an autonomous run asks every question first, because nothing can be asked once it is unattended. Investigation, review, refactor and docs work give the plain summary and start, stopping to ask only when the request reads two ways. The Direct route says in one plain line what it will do. A pickup runs no kickoff and re-reads the run's `kickoff.md`.
+**Every playbook starts with the kickoff** (`kickoff.md`), which picks the route as its third step. Feature, bug fix, multi-phase and autonomous run wait for the user's OK on the plain summary and save the kickoff record as `kickoff.md` in the run folder (a feature or bug fix opens `docs/runs/<YYYY-MM-DD-slug>/` for it alone); an autonomous run asks every question first, because nothing can be asked once it is unattended. Investigation, review, refactor and docs work give the plain summary and start, stopping to ask only when the request reads two ways. A release gives the plain summary and starts the check, which publishes nothing and writes only the release profile and the guardian's own check scripts. It can build or pack the files first, and a project's first release takes longer, because the guardian reads the project first (say so when either holds); publishing waits for the user's yes to the finished check. The Direct route says in one plain line what it will do. A pickup runs no kickoff and re-reads the run's `kickoff.md`.
 
 **Every playbook that writes opens the run's worktree before the first write** (`docs/agent-rules/worktree-agent-dispatch.md`).
 
@@ -178,3 +178,29 @@ Contents: Investigation · Bug fix · Feature · Refactor · Review · Multi-pha
 5. Write the twin for any shared fact (`.claude/` ⇄ `.agents/skills/`, `docs/agent-rules/`, `.codex/agents/`). Never mirror model or effort tiers.
 6. Audit with `skill-auditor`, the matching `<prj>-<domain>-expert` for a single-domain skill, or `asfritecxflow-sync` for the workflow layer.
 7. If a skill misbehaves mid-task, fix it later as its own change.
+
+## Release and publish
+
+**You carry messages between the user and `release-guardian`.** You don't judge whether something is fit to go out, and you don't send it. Use this for everything that becomes public, small or large. A push inside a private repository isn't one, unless it starts something public (the release profile names those).
+
+1. Finish the work first: the review gate is closed, the notes are written, and everything that should go out is committed.
+2. Spawn `release-guardian` with what goes out, where, and the commands the project uses. Leave out what you think of it. Use `fork_turns: "none"` and no model or effort override, so that it runs at its own tier.
+3. Act on its answer.
+   - `NEEDS_CONTEXT`: get what it asks for: from the user what only they know, from `research-specialist` a missing fact about a registry or a host. Then use `collaboration.followup_task` with the same agent.
+   - `STOP`: tell the user what was found and where, never the value. Fix it as work of its own, and have the new files checked. When only the instructions are at fault, say so, and have the guardian look again. When the guardian proposes to let something pass, ask the user. After a yes, pass their words on: the guardian writes the line, and checks again.
+   - `READY`: read what was checked and what it couldn't check. When something that goes out isn't on its list, send it back.
+   - With each answer, look at `git status` and at what changed in the profile. A line that lets something pass, under whatever heading, needs the user's yes, and `passed.txt` changes only with `PUBLISHED`. Then read each one under SCRIPTS yourself and run its `--test`; before that it doesn't count.
+     - It has fewer than 300 lines, only looks (nothing sent, fetched or deleted outside its work folder), holds no private value, and finds no less than before.
+     - Its test runs the whole script, the gathering of the lists too, and has a sample for each line of "What the search has to find" ([release types](release-types.md)) that it is meant to cover.
+     - Compare with your own list, `~/.config/release-guardian/checked/FOLDER.sha256` (FOLDER: the name of the project's main folder). It lies outside the project, so that a pull or a merge can't change it along with a script: in `docs/agent-knowledge/`, run `shasum -a 256 -c` on it. A new file doesn't show there, so look at `ls -A release-scripts` too. Read every file that differs or isn't on it, also one that the guardian didn't name. Write it anew, with `shasum -a 256 release-profile.md release-scripts/*`, only when each file is right and the user has said yes to each line that lets something pass. Without scripts, take the profile alone.
+     - One that isn't right goes back, and what it covered is checked again. Scripts need no review gate and no worktree.
+4. Ask the user. Say in one line which scripts are new or changed and that you read them, and after a first release what the profile says. Name everything that the profile lets through. Say what becomes public, with its version or commit, where, who can see it, what couldn't be checked and what can't be taken back. Wait for a clear yes; one from before the check, or to something else, isn't one. In an unattended run nothing is published: leave the READY and say so.
+5. Pass the user's own words to the same agent. It compares once more that nothing has changed, and publishes. If it is gone, a fresh one checks from the start, and the user is asked again.
+6. Download what is public now, as a stranger would, and compare its SHA-256 (`shasum -a 256`) with the guardian's. A file that the host changed or added gets looked at, in the way of [release types](release-types.md) § How to look. For a push, compare the commit, and look at the page without being signed in.
+7. Save the profile and the guardian's scripts, and dispose of its knowledge proposals ([knowledge proposals](knowledge-proposals.md)). Look at the changes as in step 3, a script that was mended after the publishing too. Ask the user before the commit. In a public repository it goes along with the next push and isn't worth one of its own.
+
+**A release that waits as a draft** goes round twice: once to make the draft, and once to publish it, each with its own check and the user's yes. When a workflow on the host builds the files, have it end in a draft; those files are downloaded and checked for the second round.
+
+**Without a READY,** ask the user each time: name the command, the place and what wasn't checked. After a yes, the user runs it themselves; you don't. Never offer that way out yourself. **If something has leaked already,** say so at once: change a key first, then take the files down after the user's yes, through the guardian, and say which copies stay ([release types](release-types.md), "Taking back").
+
+**Reply:** what is public now, what was checked before and after, what couldn't be checked or taken back, what was let through and why, and the new and changed scripts with what each one covers.

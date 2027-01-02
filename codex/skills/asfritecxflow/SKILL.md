@@ -1,6 +1,6 @@
 ---
 name: asfritecxflow
-description: Coordinate substantial research, debugging, implementation, review, or planning across multiple files or domains. Use when the task benefits from bounded subagents, specialist ownership, or independent review; skip for simple work the main thread can complete directly.
+description: Coordinate substantial research, debugging, implementation, review, or planning across multiple files or domains. Use when the task benefits from bounded subagents, specialist ownership, or independent review, and for every release, publish, deploy or push to a public repository, which its release-guardian checks first; otherwise skip for simple work the main thread can complete directly.
 ---
 
 # asfritecxflow
@@ -29,7 +29,8 @@ Classify the task, then pick one playbook from [playbooks](references/playbooks.
 - multi-phase;
 - autonomous run;
 - session pickup and pause;
-- docs, skills, rules and agents.
+- docs, skills, rules and agents;
+- release: anything that becomes public.
 
 Copy its steps into the plan, and mark any step you skip `skip: <reason>`. A change to one or two files with no design decision takes the Direct route: do it, verify it on the right surface, and report. [Principles](references/principles.md) lists the triggers that change a decision.
 
@@ -62,7 +63,7 @@ The message carries the nine fields of the [brief contract](references/brief-con
 
 When the runtime exposes a spawned task's effective model, reasoning effort, or sandbox, inspect it before reporting that profile. Otherwise record the TOML configuration and any dispatch overrides separately, and state that the effective profile is unavailable. The TOML is the configured default and behavior contract; parent or live runtime overrides can change the effective profile.
 
-Route domain-scoped reads to `<prj>-<domain>-expert` agents and `code-digester` (GPT-6 Luna / max); difficult multi-file traces to `deep-analyst` (GPT-6 Astra / high); and external or current facts to `research-specialist` (Luna / max). Use `code-developer` for general implementation (GPT-6 Sol / medium), scoped specialist writers and reviewers (Sol / high), and `bulk-editor` only for exact mechanical edits (Luna / max). Read [subagent best practices](references/subagent-best-practices.md) for the full roster policy.
+Route domain-scoped reads to `<prj>-<domain>-expert` agents and `code-digester` (GPT-6 Luna / max); difficult multi-file traces to `deep-analyst` (GPT-6 Astra / high); and external or current facts to `research-specialist` (Luna / max). Use `code-developer` for general implementation (GPT-6 Sol / medium), scoped specialist writers and reviewers (Sol / high), `release-guardian` (Sol / xhigh), and `bulk-editor` only for exact mechanical edits (Luna / max). Read [subagent best practices](references/subagent-best-practices.md) for the full roster policy.
 
 Do not delegate merely to satisfy a workflow shape. Avoid overlapping write ownership. With limited concurrency, keep a slot available when review or follow-up work is likely.
 
@@ -89,7 +90,11 @@ After any code-changing wave:
 
 Dispatch profile-pinned reviewers with `fork_turns: "none"` and a self-contained brief. If filesystem-enforced independence is required, start them from a read-only parent or runtime. Verify the effective child sandbox when the runtime exposes it; otherwise report that enforcement could not be independently observed. Reviewer TOMLs alone do not prove enforcement under a broader live override.
 
-Read [review gate](references/review-gate.md) for the brief and disposition contract. For staged work, use the multi-phase playbook in [playbooks](references/playbooks.md); phases organize risk and evidence. Make no commit unless the user asked, or the project's `AGENTS.md` says that a run commits each closed phase to its own branch. Pushes, pull requests and merges always wait for the user.
+Read [review gate](references/review-gate.md) for the brief and disposition contract. For staged work, use the multi-phase playbook in [playbooks](references/playbooks.md); phases organize risk and evidence. Make no commit unless the user asked, or the project's `AGENTS.md` says that a run commits each closed phase to its own branch. Pushes, pull requests and merges always wait for the user, and one that becomes public goes through the Release playbook as well.
+
+## Release through the guardian
+
+Nothing becomes public past `release-guardian`: a release, a package, a deploy, a push to a public repository, text in a public place. It opens and checks the exact files, the user gives the go-ahead, and it publishes. Never publish from the parent thread, also not because a change is small. Steps: the Release playbook in [playbooks](references/playbooks.md); what to check and how to look: [release types](references/release-types.md); its note on the project: `docs/agent-knowledge/release-profile.md`, with its own small check scripts beside it, which you read before you ask the user. Spawn it at its own tier, also for a small release. Nothing enforces this, so keep it yourself.
 
 ## Keep project guidance current
 

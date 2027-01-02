@@ -1,6 +1,6 @@
 # Knowledge proposals: capture, validate, dispose, report
 
-Agents never write `docs/agent-knowledge/` notes; they return **PROPOSED KNOWLEDGE UPDATES** (and `research-specialist` also a **PROPOSED NOTE**). This is the main thread's procedure for them. It is mandatory: a proposal that is not applied, rejected or deferred with a reason, and reported, is a dropped one.
+Agents never write `docs/agent-knowledge/` notes, except that `release-guardian` keeps its release profile and check scripts; they return **PROPOSED KNOWLEDGE UPDATES** (and `research-specialist` also a **PROPOSED NOTE**). This is the main thread's procedure for them. It is mandatory: a proposal that is not applied, rejected or deferred with a reason, and reported, is a dropped one.
 
 ## The inbox
 

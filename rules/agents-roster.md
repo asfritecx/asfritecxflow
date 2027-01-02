@@ -16,6 +16,7 @@ Every agent sets a `model:` and an explicit `effort:`. No `memory:` field.
 | `code-digester`, your `<prj>-<domain>-expert` agents, `asfritecxflow-sync` | `opus` | `low` |
 | `research-specialist`, `skill-auditor`, `code-developer` | `opus` | `medium` |
 | `code-reviewer`, `adversarial-reviewer` | `opus` | `high` |
+| `release-guardian` | `opus` | `xhigh` |
 | `deep-analyst` | `fable` | `high` |
 | `bulk-editor` | `opus` | `low` |
 
@@ -25,6 +26,7 @@ To change a tier, edit this table and add a dated entry to your history note. Do
 - **Why pin effort.** Without `effort:`, an agent on the session's model follows the session level, and an agent on another model runs at that model's own saved or default level (Claude Code v2.1.317+), which is `medium` on some models.
 - **Why Fable only for `deep-analyst`.** Fable costs about twice as much per token as Opus. It may bill to usage credits, silently under `-p` or the Agent SDK. A review gate's per-call `model: "fable"` second opinion is a dispatch-time override that changes no pinned tier (`.claude/skills/asfritecxflow/references/review-gate.md`).
 - **Don't flatten writer effort.** `code-developer` runs at `medium` because its output is self-checked and then re-verified by the orchestrator before it lands. If you add specialist writers that each own a higher-blast-radius surface on their own, give them `high`. Don't "correct" this to a uniform writer effort.
+- **Why `release-guardian` runs at `xhigh`, always.** What it lets through can't be taken back, and a release is rare. Never lower it for a small release, and never send it a per-call `model` or `effort`.
 - **Research basis:** `docs/agent-knowledge/research/claude-code-subagents.md`.
 - **Confirm what ran** in `/tasks`, which shows each agent's effective model and effort. Frontmatter is only the configured profile.
 
@@ -37,6 +39,9 @@ To change a tier, edit this table and add a dated entry to your history note. Do
   - Residual gap: `Bash` can still reach `curl` and any doc-fetch CLI. That limit is enforced by instructions only.
 - **`research-specialist`** is the only web tier. Its `disallowedTools` is `Write, Edit, NotebookEdit, Agent`, and it keeps its web tools. It is cache-first at `docs/agent-knowledge/research/` and propose-only. Your web-research skill/MCP, if any, may be user-global (`~/.claude/skills/`), so fresh clones and Codex don't see it.
 - **Writers** (`code-developer`, `bulk-editor`, and your specialist writers, if any) pin a `tools:` allowlist with no web tools. On a research gap the authoring writers stop with `NEEDS_CONTEXT`; `bulk-editor` makes no API decisions and STOPs on any spec mismatch.
+- **`release-guardian`** is the only agent that publishes, and only what it checked itself, after its READY and the user's own go-ahead.
+  - It pins the readers' `tools:` plus `Edit` and `Write`, and preloads `house-agent-contract`. Its body widens that contract to build output, packed files, the commands that the user said yes to, and two places in the project: the release profile and its own check scripts in `docs/agent-knowledge/release-scripts/<name>`. Nothing enforces these two places, so the main thread looks at `git status` afterwards and reads each new or changed script.
+  - It takes no opinion from the brief, and it lets nothing through by itself: the user decides about every line under "What may go out" in `docs/agent-knowledge/release-profile.md`.
 - **No per-agent memory.** Durable knowledge lives in `docs/agent-knowledge/`. Readers and specialists propose updates. Only a writer with explicit ownership, or the main thread, applies them. A `SubagentStop` hook files each proposal in `docs/agent-knowledge/PROPOSALS.md`, and the main thread validates and disposes of every entry (`.claude/skills/asfritecxflow/references/knowledge-proposals.md`).
 
 ## Same-pass update list

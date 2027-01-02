@@ -2,14 +2,15 @@
 
 A way of working for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) on real projects. You describe what you want in everyday words. The assistant repeats it back, plans it, gives well-defined pieces to helper agents, has the result reviewed, and tells you plainly what it did and didn't check.
 
-**Last updated: 2026-12-31.** First public version.
+**Last updated: 2027-01-02.** New: the release guardian, which checks everything before it becomes public.
 
 ## What it does
 
 - **It checks that it understood you.** Every task starts with a short summary in plain words. For a new feature, a bug fix or a long job, it waits for your OK.
 - **It learns your words.** A glossary in your project matches what you call things with their exact names in the code, so the next request goes faster.
-- **It follows a fixed set of steps.** There are nine step lists ("playbooks"), for example for a bug fix, a feature or a review.
+- **It follows a fixed set of steps.** There are ten step lists ("playbooks"), for example for a bug fix, a feature or a review.
 - **It uses helper agents.** Some only read, some write, and some only review. The main conversation makes the decisions and checks their work.
+- **It looks before anything goes public.** One agent, the release guardian, opens the finished files and looks for your name, your computer's details, keys and words you listed as private. It tells you whether it is ready. You say yes, and then it publishes exactly what it checked. At the first release it gets to know your project, and it writes its own small check scripts there, so that each later check is shorter.
 - **It keeps your folder clean.** Every change is made in a separate working copy (a git worktree) until you accept it.
 - **It doesn't lose lessons.** What an agent learns is put in an inbox, and each entry is accepted, rejected or put off with a reason.
 - **You decide what is final.** It asks before it commits, unless you allowed that for long jobs. Merging and pushing always wait for you.
@@ -46,7 +47,13 @@ In Codex the same two rules are written down, but nothing enforces them.
 - **Claude Code:** type `/asfritecxflow` and what you want, for example `/asfritecxflow The export button does nothing on my phone`.
 - **Codex:** mention `$asfritecxflow` in your request.
 
-Small questions and one-line fixes don't need it.
+Small questions and one-line fixes don't need it. Anything that becomes public does, however small.
+
+### Your private words
+
+The release guardian finds your name, your account and your keys by itself. It can't know other things that are private to you, such as a client's name. Write those in `~/.config/release-guardian/private-words.txt`, one per line. The file stays on your computer, outside every project.
+
+It isn't perfect: it can't read words drawn in a picture, and it doesn't know a private word that isn't on your list. It tells you what it couldn't check. And it's an instruction that your assistant follows, not a lock: nothing stops a publish that goes past it.
 
 ## The agents
 
@@ -60,6 +67,7 @@ Small questions and one-line fixes don't need it.
 | `code-reviewer` | Looks for mistakes after every code change. | no |
 | `adversarial-reviewer` | Questions the approach itself. | no |
 | `skill-auditor` | Finds instructions that a change has made out of date. | no |
+| `release-guardian` | Checks everything before it becomes public, and publishes it after you say yes. | only its notes on releases and its own check scripts |
 | `asfritecxflow-sync` | Checks that the workflow's own files agree with each other. | no |
 
 You can add an expert for each part of your project. `DEPLOY.md` says how.
@@ -72,10 +80,10 @@ Each agent's file says which model it uses, in the line that starts with `model`
 |---|---|
 | [`DEPLOY.md`](DEPLOY.md), [`DEPLOY-CODEX.md`](DEPLOY-CODEX.md) | The install guides, written for your assistant to follow |
 | `skills/` | The workflow itself, with its playbooks |
-| `agents/` | The nine agents |
+| `agents/` | The ten agents |
 | `rules/` | Five rules for Claude Code: two always load, three only when they apply |
 | `hooks/` | The inbox, the two safety stops, and their tests |
-| `knowledge/` | Starter notes: the glossary, the inbox and two research notes |
+| `knowledge/` | Starter notes: the glossary, the inbox, the release profile and three research notes |
 | `codex/` | The Codex version of the skill, agents and rules |
 
 ## Suggestions and problems

@@ -1,6 +1,6 @@
 ---
 name: asfritecxflow
-description: Coordinate substantial research, debugging, implementation, review, or planning across multiple files or domains. Use when the task benefits from bounded house subagents, specialist ownership, or independent review — "look into / analyze / investigate / build / review X", "delegate this", "be an orchestrator", "use house agents". Skip simple work the main thread can finish directly, such as single-fact lookups or one-line edits.
+description: Coordinate substantial research, debugging, implementation, review, or planning across multiple files or domains. Use when the task benefits from bounded house subagents, specialist ownership, or independent review — "look into / analyze / investigate / build / review X", "delegate this", "be an orchestrator", "use house agents". Use it for every release or publish too, however small - "release it", "publish", "deploy", "push it to the public repo" - because its release-guardian checks everything before it becomes public. Otherwise skip simple work the main thread can finish directly, such as single-fact lookups or one-line edits.
 user-invocable: true
 ---
 
@@ -35,6 +35,7 @@ Classify the task, pick one playbook, and copy its steps into the todo list verb
 | Unattended "until X passes" | `references/playbooks/autonomous-run.md` |
 | Resuming or pausing a run | `references/playbooks/session-pickup.md` |
 | Skills, rules, agents, docs | `references/playbooks/docs-and-skills.md` |
+| Anything that becomes public: a release, a package, a deploy, a push to a public repository, text in a public place | `references/playbooks/release.md` |
 
 Principles fire on triggers, such as the second failed fix or adding structure. They are listed in `references/principles.md`.
 
@@ -57,9 +58,12 @@ Always:
   - Run `code-reviewer` after every code-changing wave.
   - Add `adversarial-reviewer`, plus the same `code-reviewer` brief with a per-call `model: "fable"` (or another model family than `code-reviewer`'s own, whatever your session runs), for a design choice, schema change, security-sensitive path, concurrency or caching boundary, or a user request to challenge the approach.
   - Triage findings into Act on / Consider / Noted / Dismissed. Record confirmed / rejected / deferred with a reason and who raised it, and bind the verdict to the tree state.
+- **Release** (`references/playbooks/release.md`):
+  - Nothing becomes public past `release-guardian`. It checks the exact files, the user gives the go-ahead, and it publishes. You never publish yourself, also not "just this once" or because a change is small. Nothing enforces this, so keep it yourself.
+  - `references/release-types.md` is its short default. At the first release it makes the release profile, `docs/agent-knowledge/release-profile.md`, the project's own, and it keeps small check scripts beside it. You read each new one before you ask the user.
 - **Knowledge:**
   - `docs/agent-knowledge/INDEX.md` routes to advisory notes; re-verify them in code.
-  - Agents propose note updates; they never write notes. A hook files each proposal in `docs/agent-knowledge/PROPOSALS.md`.
+  - Agents propose note updates; they never write notes, except that `release-guardian` keeps its release profile. A hook files each proposal in `docs/agent-knowledge/PROPOSALS.md`.
   - You must validate every proposal and apply, reject or defer it with a reason, then report each in the finish (`references/knowledge-proposals.md`). Never let one lapse with the conversation.
   - `docs/agent-knowledge/glossary.md` is the project's vocabulary, and the one note you write as you go (`references/kickoff.md` § Growing the glossary). Agents propose its entries like any other. `scripts/check-glossary.py` checks that every path and name an entry cites still exists.
   - External or current facts go only to `research-specialist`, which checks `docs/agent-knowledge/research/` first. Pre-warm research before a writer touches an external library, because writers can't web-search.
@@ -96,6 +100,7 @@ Model and effort tiers live only in `.claude/rules/agents-roster.md`.
 | *your specialist writers, if any* | writer | Specialist execution in their surfaces (for example schema, infra or UI). |
 | **`skill-auditor`** | read-only | Post-change docs audit: FRESH/STALE verdicts plus edit specs. |
 | **`code-reviewer`** | read-only | The defect pass after every code-changing wave. It derives the delta from git. |
+| **`release-guardian`** | checks and publishes; writes only the release profile and its own check scripts | Everything that becomes public, each time. Brief it with what goes out and where, and with no opinion about it. Relay the user's go-ahead to the same agent with `SendMessage`. |
 | **`adversarial-reviewer`** | read-only | A design challenge when a change embodies a material design choice. |
 
 **Routing and dispatch:**
@@ -111,7 +116,7 @@ Model and effort tiers live only in `.claude/rules/agents-roster.md`.
   2. Run proportionate checks (`<your typecheck>`, `<your lint>`, `<your unit tests>`, targeted tests).
   3. Run the review gate.
   4. Fix confirmed in-scope findings, and re-review when a fix changes behavior.
-- **Scope of the gate.** Docs-only changes get a lighter editorial check. Make no commit unless the user asked, or the project's `CLAUDE.md` says that a run commits each closed phase to its own branch (`references/playbooks/multi-phase.md` § Per-phase cycle). Pushes, pull requests and merges always wait for the user. If your project has a check before each commit, every commit goes through it.
+- **Scope of the gate.** Docs-only changes get a lighter editorial check. Make no commit unless the user asked, or the project's `CLAUDE.md` says that a run commits each closed phase to its own branch (`references/playbooks/multi-phase.md` § Per-phase cycle). Pushes, pull requests and merges always wait for the user, and one that becomes public goes through the release playbook as well. If your project has a check before each commit, every commit goes through it.
 - **Verify agent work yourself.** An agent's final message is a self-report, not proof.
   - Check the diff against the ask: all of the requested change, and only that.
   - Prefer a runnable check over prose.
@@ -139,7 +144,7 @@ Model and effort tiers live only in `.claude/rules/agents-roster.md`.
 
 ## When NOT to use
 
-Skip the fan-out for single-fact lookups, a one-line edit, or anything answerable from context already in the conversation. If you'd finish faster yourself, do that.
+Skip the fan-out for single-fact lookups, a one-line edit, or anything answerable from context already in the conversation. If you'd finish faster yourself, do that. Publishing is the exception: it goes through `release-guardian`, however small.
 
 ## Adding a house subagent
 
@@ -159,6 +164,7 @@ Skip the fan-out for single-fact lookups, a one-line edit, or anything answerabl
 - **The playbooks, `references/brief-contract.md` and `references/principles.md`:** re-check when the router table, a brief field or a principle name changes. The playbooks cite principles by name.
 - **`references/skill-staleness-audit.md`:** re-check when the Skill map, the domain-expert pattern or `skill-auditor`'s Output changes.
 - **Kickoff and glossary:** `references/kickoff.md`, the "Kick off first" section above, the **Kickoff** line at the top of each playbook, the glossary lines in `references/brief-contract.md`, `references/knowledge-proposals.md`, `references/skill-staleness-audit.md` and `house-agent-contract`, and `docs/agent-knowledge/glossary.md` with its area files and its row in `docs/agent-knowledge/INDEX.md` move together. `scripts/check-glossary.py` has an identical copy in the Codex skill, if that is installed. Re-check the gate table in `references/kickoff.md` when the router table changes.
+- **Release:** `references/playbooks/release.md`, `references/release-types.md`, `.claude/agents/release-guardian.md` and `docs/agent-knowledge/release-profile.md` move together. `references/release-types.md` has an identical copy in the Codex skill, if that is installed.
 - **`references/rule-capture.md`:** re-check when the rule shape or the `docs/agent-rules/` mirror convention changes. Its open list, `docs/agent-knowledge/open-suggestions.md`, has its own rules at the top.
 - **Skill map:** keep it curated as skills are added, renamed or removed. Never copy skill descriptions into it.
 - **Codex mirror** (if installed): `.agents/skills/asfritecxflow/`, `.codex/agents/*.toml` and `docs/agent-rules/`.

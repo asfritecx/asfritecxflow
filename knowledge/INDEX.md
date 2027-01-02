@@ -13,8 +13,9 @@ Proposals are filed in [PROPOSALS.md](PROPOSALS.md), the inbox. Claude's Subagen
 ## Topics
 
 - [Glossary](glossary.md) — the project's vocabulary: its own names, general engineering terms, the user's everyday wording matched to the proper term, and easily confused pairs. The index and the Phrasebook are in `glossary.md`; each area's terms are in a file under `glossary/`. Read at every asfritecxflow kickoff. It is the one note the main thread writes as it goes; agents still propose.
+- [Release profile](release-profile.md) — what this project publishes, where and how, what publishes without a command, and what may be let through. `release-guardian` makes it the project's own at the first release, reads it before every other one, and keeps its small check scripts beside it, in `release-scripts/`.
 - [Engineering](engineering/README.md) — reusable implementation lessons: `<your typing/test-narrowing notes>`, `<your integration-harness notes>`, `<your implementation shortcuts>`.
 - [Domain](domain/README.md) — investigation leads per area of the project: `<your domain areas>`.
-- [External research](research/README.md) — versioned, dated findings about external libraries and runtimes: `<your libraries>`, plus Claude Code subagent/model configuration and worktrees.
+- [External research](research/README.md) — versioned, dated findings about external libraries and runtimes: `<your libraries>`, plus Claude Code subagent/model configuration, worktrees, and release safety per type of release.
 
 When you add a note, add its row to the matching README in the same pass, and give it a date and (for research) a TTL.
